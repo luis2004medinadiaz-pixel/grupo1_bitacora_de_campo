@@ -1,7 +1,9 @@
 package com.example.bitacora;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
@@ -16,6 +18,8 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import com.example.bitacora.data.remote.RegistroDto;
 import com.example.bitacora.data.repository.RegistroRepository;
@@ -46,6 +50,11 @@ public class FormActivity extends BaseAuthActivity {
         Button btnFoto = findViewById(R.id.btnFoto);
         Button btnVoz = findViewById(R.id.btnVoz);
         Button btnSave = findViewById(R.id.btnSave);
+        Button btnCancel = findViewById(R.id.btnCancel);
+
+        if (btnCancel != null) {
+            btnCancel.setOnClickListener(v -> finish());
+        }
 
         editId = getIntent().getIntExtra("id", -1);
         if (editId != -1) {
@@ -63,10 +72,10 @@ public class FormActivity extends BaseAuthActivity {
         }
 
         btnFoto.setOnClickListener(v -> {
-            if (androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA)
-                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                androidx.core.app.ActivityCompat.requestPermissions(this,
-                        new String[]{android.Manifest.permission.CAMERA}, 200);
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+                    != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this,
+                        new String[]{Manifest.permission.CAMERA}, 200);
                 return;
             }
             launchCamera();
